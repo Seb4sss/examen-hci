@@ -1,0 +1,2343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketplace Conecta — Propuesta UX/UI e IHC por Segmento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. VARIABLES DE DISEÑO Y ACCESIBILIDAD (WCAG AA/AAA >= 4.5:1)
+       ========================================================================== */
+    :root {
+      /* Paleta principal de alto contraste */
+      --bg-app: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef2f6;
+      --bg-topbar: #0f172a;
+
+      --text-primary: #0f172a;     /* Contraste > 15:1 sobre blanco */
+      --text-secondary: #334155;   /* Contraste > 10:1 sobre blanco */
+      --text-muted: #475569;       /* Contraste > 7:1 sobre blanco */
+      --text-inverse: #ffffff;
+
+      /* Colores semánticos accesibles */
+      --brand-primary: #0052cc;    /* Contraste 7.0:1 con texto blanco */
+      --brand-primary-hover: #003d99;
+      --brand-light: #e6f0ff;
+
+      --success-bg: #dcfce7;
+      --success-text: #14532d;     /* Contraste > 8:1 */
+      --success-border: #16a34a;
+
+      --warning-bg: #fef3c7;
+      --warning-text: #78350f;     /* Contraste > 8:1 */
+      --warning-border: #d97706;
+
+      --danger-bg: #fee2e2;
+      --danger-text: #7f1d1d;      /* Contraste > 8:1 */
+      --danger-border: #dc2626;
+
+      --info-bg: #e0f2fe;
+      --info-text: #0c4a6e;
+      --info-border: #0284c7;
+
+      /* Bordes, sombras y radios */
+      --border-color: #cbd5e1;
+      --border-strong: #64748b;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.1);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.14);
+
+      /* Escala tipográfica base */
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --focus-ring: 0 0 0 3px #ffffff, 0 0 0 6px #0052cc;
+
+      /* Escala dinámica exclusiva para Segmento 5 (Adultos Mayores) */
+      --senior-scale: 1;
+    }
+
+    /* ==========================================================================
+       2. RESET Y ESTILOS BASE INCLUSIVOS
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Foco visible de alta accesibilidad para navegación por teclado */
+    :focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+      border-radius: 6px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Utilidades generales */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 1.25rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.2;
+      border: 1.5px solid transparent;
+    }
+
+    .badge-success { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-border); }
+    .badge-danger  { background: var(--danger-bg);  color: var(--danger-text);  border-color: var(--danger-border); }
+    .badge-info    { background: var(--info-bg);    color: var(--info-text);    border-color: var(--info-border); }
+    .badge-neutral { background: var(--bg-subtle);  color: var(--text-secondary); border-color: var(--border-color); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+      text-decoration: none;
+      min-height: 44px; /* Estándar táctil WCAG */
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--brand-primary);
+      color: var(--text-inverse);
+    }
+    .btn-primary:hover {
+      background-color: var(--brand-primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-success {
+      background-color: #15803d;
+      color: #ffffff;
+    }
+    .btn-success:hover {
+      background-color: #166534;
+    }
+
+    .btn-danger {
+      background-color: #b91c1c;
+      color: #ffffff;
+    }
+    .btn-danger:hover {
+      background-color: #991b1b;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==========================================================================
+       3. SELECTOR SUPERIOR DE PERFIL / VISTA IHC
+       ========================================================================== */
+    .ihc-switcher {
+      background-color: var(--bg-topbar);
+      color: var(--text-inverse);
+      padding: 0.85rem 1.25rem;
+      border-bottom: 3px solid var(--brand-primary);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .ihc-switcher-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .ihc-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .ihc-logo {
+      background: var(--brand-primary);
+      color: #fff;
+      font-weight: 800;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+    }
+
+    .ihc-title-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ihc-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .ihc-subtitle {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .segment-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .segment-tab {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1.5px solid #334155;
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+      transition: all 0.15s ease;
+    }
+
+    .segment-tab:hover {
+      background: #334155;
+      border-color: #64748b;
+    }
+
+    .segment-tab[aria-selected="true"] {
+      background: var(--brand-primary);
+      border-color: #93c5fd;
+      color: #ffffff;
+      box-shadow: 0 0 0 1px #93c5fd;
+    }
+
+    /* Control de vistas por segmento */
+    .segment-view {
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .segment-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Banner informativo de principios aplicados */
+    .ihc-context-banner {
+      background: var(--brand-light);
+      border-left: 5px solid var(--brand-primary);
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .ihc-context-banner p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #0f172a;
+    }
+
+    /* Toast / Notificación accesible (reemplazo seguro de alert()) */
+    .toast-container {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: 380px;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.9rem 1.15rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      border-left: 5px solid #38bdf8;
+      font-size: 0.92rem;
+      font-weight: 500;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* Modal accesible */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid var(--border-strong);
+    }
+
+    /* ==========================================================================
+       4. ESTILOS ESPECÍFICOS: SEGMENTO 1 - PEQUEÑOS COMERCIANTES
+       ========================================================================== */
+    .merchant-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Organización: Pedidos - Productos - Mensajes */
+    .merchant-nav {
+      display: flex;
+      gap: 0.5rem;
+      background: var(--bg-surface);
+      padding: 0.45rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      flex-wrap: wrap;
+    }
+
+    .merchant-nav-btn {
+      background: transparent;
+      border: none;
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 44px;
+    }
+
+    .merchant-nav-btn.active {
+      background: var(--brand-primary);
+      color: #ffffff;
+    }
+
+    .counter-pill {
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    /* Jerarquía: 1° Alertas de pedidos por atender, 2° Indicadores */
+    .urgent-alert-strip {
+      background: var(--warning-bg);
+      border: 2px solid var(--warning-border);
+      color: var(--warning-text);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+    }
+
+    .kpi-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 0.25rem 0;
+    }
+
+    /* Filtros de pedidos por estado y fecha */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      background: var(--bg-surface);
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Reconocimiento: Pedidos, stock y mensaje por pedido en el mismo panel */
+    .order-unified-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 820px) {
+      .order-unified-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .order-msg-box {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--info-border);
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-sm);
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    /* Operable: Separación física considerable entre Aceptar y Rechazar */
+    .order-decision-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2.25rem; /* Separación amplia para evitar error de toque */
+      margin-top: 1.15rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .inventory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .product-paused {
+      background: #f8fafc;
+      border-style: dashed;
+      opacity: 0.92;
+    }
+
+    /* ==========================================================================
+       5. ESTILOS ESPECÍFICOS: SEGMENTO 2 - ESTUDIANTES (MOBILE-FIRST 1 MANO)
+       ========================================================================== */
+    .student-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      padding-bottom: 5.5rem; /* Espacio para barra inferior fija */
+      position: relative;
+    }
+
+    /* Flujo: Presupuesto -> Ofertas -> Comparación -> Compra */
+    .student-flow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.6rem 0.5rem;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .student-flow-step.active {
+      color: var(--brand-primary);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .budget-control-panel {
+      background: #eff6ff;
+      border-bottom: 1px solid #bfdbfe;
+      padding: 1rem;
+    }
+
+    .chip-removable {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--brand-primary);
+      color: var(--brand-primary);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    /* Jerarquía producto estudiante: 1° Costo real, 2° Promoción, 3° Opiniones + Verificado */
+    .student-product-card {
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-bottom: 1rem;
+      background: #ffffff;
+    }
+
+    .real-price-hero {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .price-comparator-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+      margin: 0.65rem 0;
+      font-size: 0.86rem;
+    }
+
+    /* Barra inferior fija para uso con una mano */
+    .student-bottom-bar {
+      position: sticky;
+      bottom: 0;
+      background: var(--bg-surface);
+      border-top: 2px solid var(--border-color);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 0.4rem;
+      z-index: 20;
+    }
+
+    .student-bottom-btn {
+      background: transparent;
+      border: none;
+      padding: 0.55rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      min-height: 52px;
+    }
+
+    .student-bottom-btn.active {
+      background: var(--brand-light);
+      color: var(--brand-primary);
+    }
+
+    /* ==========================================================================
+       6. ESTILOS ESPECÍFICOS: SEGMENTO 3 - PROFESIONALES
+       ========================================================================== */
+    .pro-topbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .pro-search-group {
+      flex: 1 1 320px;
+      position: relative;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .pro-search-input {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+    }
+
+    .pro-visible-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .pro-layout {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 900px) {
+      .pro-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    .specs-table th, .specs-table td {
+      text-align: left;
+      padding: 0.5rem 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .specs-table th {
+      color: var(--text-muted);
+      width: 38%;
+      font-weight: 600;
+    }
+
+    /* Barra de estado de pago para prevenir clics repetidos */
+    .payment-stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .pay-step {
+      padding: 0.6rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-subtle);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .pay-step.current {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--warning-text);
+    }
+
+    .pay-step.done {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    /* ==========================================================================
+       7. ESTILOS ESPECÍFICOS: SEGMENTO 4 - EMPRENDEDORES
+       ========================================================================== */
+    .entrepreneur-route-bar {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .route-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    @media (max-width: 680px) {
+      .route-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .route-step-pill {
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .route-step-pill.active {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border-color: var(--brand-primary);
+    }
+
+    .route-step-pill.completed {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+    }
+
+    .entrepreneur-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 900px) {
+      .entrepreneur-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.85rem;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.65rem;
+      background: #ffffff;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--brand-primary);
+      cursor: pointer;
+    }
+
+    .form-field {
+      margin-bottom: 1rem;
+    }
+
+    .form-field label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      font-size: 0.94rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+    }
+
+    /* ==========================================================================
+       8. ESTILOS ESPECÍFICOS: SEGMENTO 5 - ADULTOS MAYORES (ESCALABLE AL 250%)
+       ========================================================================== */
+    .senior-root {
+      /* Base de 19px (entre 18px y 20px) multiplicada por el factor de zoom accesible */
+      font-size: calc(19px * var(--senior-scale));
+      line-height: 1.6;
+    }
+
+    .senior-a11y-toolbar {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .senior-zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .senior-zoom-btn {
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid #93c5fd;
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      min-height: 48px;
+    }
+
+    .senior-zoom-btn.active {
+      background: #facc15;
+      color: #0f172a;
+      border-color: #ffffff;
+    }
+
+    /* Navegación fija y consistente: Volver e Inicio siempre en el mismo lugar */
+    .senior-consistent-nav {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .senior-btn-big {
+      padding: 0.95rem 1.4rem;
+      font-size: 1em;
+      font-weight: 800;
+      border-radius: var(--radius-md);
+      min-height: 58px;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .senior-btn-nav {
+      background: #e2e8f0;
+      color: #0f172a;
+      border-color: #475569;
+    }
+
+    .senior-btn-primary {
+      background: #0044aa;
+      color: #ffffff;
+      border-color: #002b6b;
+    }
+
+    .senior-btn-confirm {
+      background: #14532d;
+      color: #ffffff;
+      border-color: #052e16;
+    }
+
+    .senior-stages {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .senior-stage-tab {
+      flex: 1 1 200px;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      border: 2.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 1em;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .senior-stage-tab.active {
+      background: #0044aa;
+      color: #ffffff;
+      border-color: #0044aa;
+    }
+
+    .senior-category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .senior-cat-card {
+      background: var(--bg-surface);
+      border: 2.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .senior-cat-card:hover, .senior-cat-card.selected {
+      border-color: #0044aa;
+      background: #eff6ff;
+    }
+
+    .senior-cat-illus {
+      width: 100%;
+      max-width: 160px;
+      height: 100px;
+      background: #dbeafe;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .senior-step-box {
+      background: var(--bg-surface);
+      border: 2.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .senior-help-callout {
+      background: #fef9c3;
+      border: 2px solid #a16207;
+      color: #422006;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 1.25rem;
+      font-weight: 600;
+    }
+
+    .senior-confirm-row {
+      background: #f8fafc;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       SELECTOR SUPERIOR DE PERFIL / VISTA IHC (5 SEGMENTOS PRIORITARIOS)
+       ======================================================================== -->
+  <header class="ihc-switcher" role="banner">
+    <div class="ihc-switcher-inner">
+      <div class="ihc-brand">
+        <span class="ihc-logo">MC</span>
+        <div class="ihc-title-group">
+          <span class="ihc-title">Marketplace Conecta — Prototipo UX/UI (IHC)</span>
+          <span class="ihc-subtitle">Selector de Perfil / Vista adaptada por segmento de usuario</span>
+        </div>
+      </div>
+
+      <nav class="segment-tabs" role="tablist" aria-label="Selector de Perfil de Usuario">
+        <button class="segment-tab" role="tab" aria-selected="true" data-target="seg-1" onclick="switchSegment('seg-1', this)">
+          1. Pequeño Comerciante
+        </button>
+        <button class="segment-tab" role="tab" aria-selected="false" data-target="seg-2" onclick="switchSegment('seg-2', this)">
+          2. Estudiante
+        </button>
+        <button class="segment-tab" role="tab" aria-selected="false" data-target="seg-3" onclick="switchSegment('seg-3', this)">
+          3. Profesional
+        </button>
+        <button class="segment-tab" role="tab" aria-selected="false" data-target="seg-4" onclick="switchSegment('seg-4', this)">
+          4. Emprendedor
+        </button>
+        <button class="segment-tab" role="tab" aria-selected="false" data-target="seg-5" onclick="switchSegment('seg-5', this)">
+          5. Adulto Mayor
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="main-content">
+
+    <!-- ======================================================================
+         SEGMENTO 1: PEQUEÑOS COMERCIANTES
+         ====================================================================== -->
+    <section id="seg-1" class="segment-view active" aria-labelledby="seg1-heading">
+      <div class="ihc-context-banner">
+        <p><strong>Perfil 1 — Pequeño Comerciante:</strong> Organización por flujo de negocio (Pedidos - Productos - Mensajes), visibilidad de stock/pedidos nuevos, reputación textual, separación física en decisiones críticas y pausa reversible de productos.</p>
+        <span class="badge badge-info">Contraste WCAG AAA</span>
+      </div>
+
+      <!-- Encabezado y Navegación directa del negocio -->
+      <div class="merchant-header">
+        <div>
+          <h1 id="seg1-heading" style="margin:0; font-size:1.45rem;">Panel de Gestión — Bodega &amp; Bazar El Sol</h1>
+          <p style="margin:0.25rem 0 0; color:var(--text-secondary);">Control operativo unificado de ventas, inventario y atención al cliente</p>
+        </div>
+
+        <!-- Organización: Pedidos - Productos - Mensajes -->
+        <nav class="merchant-nav" aria-label="Flujo del negocio">
+          <button class="merchant-nav-btn active" onclick="switchMerchantTab('m-pedidos', this)">
+            📦 Pedidos <span class="counter-pill" id="merchant-new-count">2 nuevos</span>
+          </button>
+          <button class="merchant-nav-btn" onclick="switchMerchantTab('m-productos', this)">
+            🏷️ Productos (Inventario)
+          </button>
+          <button class="merchant-nav-btn" onclick="switchMerchantTab('m-mensajes', this)">
+            💬 Mensajes <span class="badge badge-warning" style="padding:0.1rem 0.45rem;">1 sin responder</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Jerarquía 1°: Alertas inmediatas de pedidos por atender -->
+      <div class="urgent-alert-strip" role="alert">
+        <div>
+          <strong>⚠️ Atención prioritaria:</strong> Tienes <span id="alert-pending-text">2 pedidos nuevos por atender</span> y 1 consulta de cliente esperando respuesta para mantener tu entrega a tiempo.
+        </div>
+        <button class="btn btn-primary" onclick="switchMerchantTab('m-pedidos', document.querySelector('.merchant-nav-btn'))">
+          Ir directo a pedidos por atender
+        </button>
+      </div>
+
+      <!-- Jerarquía 2°: Indicadores clave y reputación expresada en texto -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Pedidos por atender</div>
+          <div class="kpi-value" id="kpi-pending-num">2</div>
+          <span class="badge badge-warning">Requieren confirmación</span>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Estado de Stock</div>
+          <div class="kpi-value">14 activos</div>
+          <span class="badge badge-danger">1 producto con stock bajo (2 unid.)</span>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Reputación por opiniones</div>
+          <div class="kpi-value" style="font-size:1.15rem; line-height:1.35;">Reputación: Excelente — 4.9/5</div>
+          <span class="badge badge-success">Basado en 120 opiniones verificadas</span>
+        </div>
+      </div>
+
+      <!-- SUBVISTA 1A: PANEL DE PEDIDOS UNIFICADO -->
+      <div id="m-pedidos" class="merchant-subview">
+        <!-- Sistema de búsqueda: Filtro por estado o fecha -->
+        <div class="filter-bar" role="search" aria-label="Filtrar pedidos">
+          <strong>Filtrar pedidos:</strong>
+          <label for="order-status-filter" class="sr-only">Estado del pedido</label>
+          <select id="order-status-filter" class="form-input" style="width:auto;" onchange="filterMerchantOrders()">
+            <option value="todos">Todos los estados</option>
+            <option value="Por atender" selected>Por atender (Prioritario)</option>
+            <option value="En camino">En camino</option>
+            <option value="Entregado">Entregado</option>
+          </select>
+
+          <label for="order-date-filter" class="sr-only">Fecha del pedido</label>
+          <select id="order-date-filter" class="form-input" style="width:auto;" onchange="filterMerchantOrders()">
+            <option value="todas">Todas las fechas</option>
+            <option value="hoy">Hoy (14 Dic)</option>
+            <option value="ayer">Ayer (13 Dic)</option>
+          </select>
+
+          <button class="btn btn-secondary" onclick="resetMerchantFilters()">Mostrar todos</button>
+        </div>
+
+        <!-- Pedido 1: Unifica Pedido + Stock + Mensaje del cliente + Decisión con separación -->
+        <article class="order-unified-card" data-status="Por atender" data-date="hoy" id="order-card-101">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem; margin-bottom:0.5rem;">
+              <span class="badge badge-warning" id="status-badge-101">Estado: Por atender</span>
+              <strong>Pedido #MC-1048</strong>
+              <span style="color:var(--text-muted); font-size:0.9rem;">• Hoy, 08:15 AM</span>
+            </div>
+            <h2 style="margin:0.2rem 0; font-size:1.15rem;">Cafetera Italiana Acero Inox (6 Tazas) × 1</h2>
+            <p style="margin:0.35rem 0; color:var(--text-secondary);">
+              <strong>Cliente:</strong> Valeria Mendoza • <strong>Total pagado:</strong> S/ 89.00 • <strong>Entrega:</strong> Hoy antes de las 6:00 PM
+            </p>
+            <div style="margin-top:0.5rem;">
+              <span class="badge badge-success">📦 Stock disponible en almacén: 6 unidades (Quedarán 5)</span>
+            </div>
+
+            <!-- Reconocimiento: Mensaje del cliente integrado en el mismo panel del pedido -->
+            <div class="order-msg-box">
+              <strong>💬 Solicitud del cliente en este pedido:</strong>
+              <p style="margin:0.25rem 0 0.5rem;">"Buenos días, ¿podrían incluir boleta con DNI y confirmar si llega antes de las 5 pm?"</p>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <input type="text" class="form-input" style="flex:1; min-width:200px; padding:0.45rem 0.7rem;" placeholder="Responder rápido a Valeria..." id="reply-input-101" />
+                <button class="btn btn-secondary" style="padding:0.45rem 0.85rem;" onclick="sendQuickReply('reply-input-101', 'Valeria Mendoza')">Enviar respuesta</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; justify-content:space-between; background:var(--bg-subtle); padding:1rem; border-radius:var(--radius-sm);">
+            <div>
+              <strong>Acción requerida del comercio</strong>
+              <p style="font-size:0.88rem; color:var(--text-secondary); margin:0.35rem 0;">
+                Verifica que tienes stock físico antes de aceptar. Se pedirá confirmación antes de ejecutar el cambio.
+              </p>
+            </div>
+
+            <!-- Operable: Botones de aceptar y rechazar con separación física considerable -->
+            <div class="order-decision-actions" id="actions-101">
+              <button class="btn btn-danger" onclick="openOrderConfirmModal('order-card-101', 'status-badge-101', 'actions-101', 'Rechazar', '#MC-1048')">
+                ✕ Rechazar pedido
+              </button>
+              <button class="btn btn-success" onclick="openOrderConfirmModal('order-card-101', 'status-badge-101', 'actions-101', 'Aceptar', '#MC-1048')">
+                ✓ Aceptar pedido
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pedido 2 -->
+        <article class="order-unified-card" data-status="Por atender" data-date="hoy" id="order-card-102">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem; margin-bottom:0.5rem;">
+              <span class="badge badge-warning" id="status-badge-102">Estado: Por atender</span>
+              <strong>Pedido #MC-1049</strong>
+              <span style="color:var(--text-muted); font-size:0.9rem;">• Hoy, 08:28 AM</span>
+            </div>
+            <h2 style="margin:0.2rem 0; font-size:1.15rem;">Set de Organizadores Herméticos × 2</h2>
+            <p style="margin:0.35rem 0; color:var(--text-secondary);">
+              <strong>Cliente:</strong> Jorge Luis Paredes • <strong>Total pagado:</strong> S/ 64.00 • <strong>Entrega:</strong> Mañana
+            </p>
+            <div style="margin-top:0.5rem;">
+              <span class="badge badge-warning">⚠️ Stock crítico: 2 unidades disponibles (Quedarán 0)</span>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; justify-content:space-between; background:var(--bg-subtle); padding:1rem; border-radius:var(--radius-sm);">
+            <div>
+              <strong>Acción requerida del comercio</strong>
+              <p style="font-size:0.88rem; color:var(--text-secondary); margin:0.35rem 0;">
+                Al aceptar este pedido el stock llegará a 0. Podrás pausar la publicación automáticamente.
+              </p>
+            </div>
+            <div class="order-decision-actions" id="actions-102">
+              <button class="btn btn-danger" onclick="openOrderConfirmModal('order-card-102', 'status-badge-102', 'actions-102', 'Rechazar', '#MC-1049')">
+                ✕ Rechazar pedido
+              </button>
+              <button class="btn btn-success" onclick="openOrderConfirmModal('order-card-102', 'status-badge-102', 'actions-102', 'Aceptar', '#MC-1049')">
+                ✓ Aceptar pedido
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pedido 3 (Consistencia de estados) -->
+        <article class="order-unified-card" data-status="En camino" data-date="ayer">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem; margin-bottom:0.5rem;">
+              <span class="badge badge-info">Estado: En camino</span>
+              <strong>Pedido #MC-1044</strong>
+              <span style="color:var(--text-muted); font-size:0.9rem;">• Ayer, 04:10 PM</span>
+            </div>
+            <h2 style="margin:0.2rem 0; font-size:1.15rem;">Mochila Antirrobo Impermeable 15.6" × 1</h2>
+            <p style="margin:0.35rem 0; color:var(--text-secondary);">
+              <strong>Cliente:</strong> Andrea Salazar • <strong>Total pagado:</strong> S/ 115.00 • <strong>Repartidor asignado:</strong> En ruta
+            </p>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:flex-end;">
+            <span class="badge badge-neutral">Sin acciones pendientes</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- SUBVISTA 1B: INVENTARIO CON PAUSA Y DESHACER PAUSA -->
+      <div id="m-productos" class="merchant-subview" style="display:none;">
+        <div class="card" style="margin-bottom:1rem;">
+          <h2 style="margin:0 0 0.35rem; font-size:1.2rem;">Inventario de Productos — Control de Publicación</h2>
+          <p style="margin:0; color:var(--text-secondary);">
+            Pausa temporalmente cualquier producto con bajo stock para evitar pedidos que no puedas cumplir. Puedes deshacer la pausa en cualquier momento.
+          </p>
+        </div>
+
+        <div class="inventory-grid">
+          <div class="card" id="inv-card-1">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <span class="badge badge-success" id="inv-status-1">Publicado • Stock: 6 unid.</span>
+              <strong>S/ 89.00</strong>
+            </div>
+            <h3 style="margin:0 0 0.5rem; font-size:1.1rem;">Cafetera Italiana Acero Inox</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">SKU: CAF-006 • Entrega en 24h</p>
+            <div style="margin-top:1rem;">
+              <button class="btn btn-secondary" style="width:100%;" id="inv-btn-1" onclick="toggleProductPause(1)">
+                ⏸️ Pausar publicación
+              </button>
+            </div>
+          </div>
+
+          <div class="card product-paused" id="inv-card-2">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <span class="badge badge-warning" id="inv-status-2">Pausado • Stock: 0 unid.</span>
+              <strong>S/ 32.00</strong>
+            </div>
+            <h3 style="margin:0 0 0.5rem; font-size:1.1rem;">Set de Organizadores Herméticos</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">Pausado para evitar ventas sin inventario.</p>
+            <div style="margin-top:1rem;">
+              <button class="btn btn-primary" style="width:100%;" id="inv-btn-2" onclick="toggleProductPause(2)">
+                ↩️ Deshacer pausa (Reactivar)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBVISTA 1C: PANEL DE SOLICITUDES DE CLIENTES -->
+      <div id="m-mensajes" class="merchant-subview" style="display:none;">
+        <div class="card">
+          <h2 style="margin:0 0 0.5rem; font-size:1.2rem;">Panel de Solicitudes y Consultas de Clientes</h2>
+          <p style="margin:0 0 1rem; color:var(--text-secondary);">Responde de forma directa antes de la compra o sobre pedidos en curso.</p>
+
+          <div style="border:1.5px solid var(--warning-border); background:#fffbeb; padding:1rem; border-radius:var(--radius-sm); margin-bottom:1rem;">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+              <strong>Consulta previa — Carlos Huamán (Hace 6 min)</strong>
+              <span class="badge badge-warning">Pendiente de respuesta</span>
+            </div>
+            <p style="margin:0.5rem 0;">"Hola, ¿la Cafetera Italiana funciona en cocina de inducción o solo a gas?"</p>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <input type="text" class="form-input" style="flex:1;" id="msg-direct-1" value="Hola Carlos, sí es apta para cocina a gas, eléctrica y vitrocerámica." />
+              <button class="btn btn-primary" onclick="sendQuickReply('msg-direct-1', 'Carlos Huamán')">Responder ahora</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEGMENTO 2: ESTUDIANTES (MOBILE-FIRST, UNA MANO, PRESUPUESTO REAL)
+         ====================================================================== -->
+    <section id="seg-2" class="segment-view" aria-labelledby="seg2-heading">
+      <div class="ihc-context-banner">
+        <p><strong>Perfil 2 — Estudiante:</strong> Diseño móvil operable con una mano, flujo <em>Presupuesto → Ofertas → Comparación → Compra</em>, filtro estricto por presupuesto real (envío incluido), comparador vs. precios externos y vendedores verificados.</p>
+        <span class="badge badge-success">Mobile-First 1 Mano</span>
+      </div>
+
+      <div class="student-shell">
+        <!-- Flujo del estudiante -->
+        <div class="student-flow-steps" aria-label="Etapas de compra inteligente">
+          <div class="student-flow-step active">1. Presupuesto</div>
+          <div class="student-flow-step active">2. Ofertas</div>
+          <div class="student-flow-step active">3. Comparación</div>
+          <div class="student-flow-step">4. Compra</div>
+        </div>
+
+        <!-- Sistema de búsqueda y Prevención de errores: Filtro estricto de presupuesto -->
+        <div class="budget-control-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+            <h1 id="seg2-heading" style="margin:0; font-size:1.15rem;">Tu Presupuesto Máximo</h1>
+            <span class="badge badge-info">Envío incluido en filtro</span>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+            <label for="student-budget-range" class="sr-only">Presupuesto máximo en soles</label>
+            <input type="range" id="student-budget-range" min="50" max="300" step="10" value="160" style="flex:1; height:32px;" oninput="updateStudentBudget(this.value)" />
+            <strong style="font-size:1.25rem; color:var(--brand-primary); min-width:85px; text-align:right;" id="student-budget-label">S/ 160</strong>
+          </div>
+
+          <!-- Historial de presupuesto y filtros removibles con un toque -->
+          <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;" id="student-active-chips">
+            <span style="font-size:0.8rem; color:var(--text-secondary); font-weight:600;">Historial reciente:</span>
+            <button class="chip-removable" onclick="setStudentBudgetPreset(120)">S/ 120</button>
+            <button class="chip-removable" onclick="setStudentBudgetPreset(160)">S/ 160 ✓</button>
+            <button class="chip-removable" id="verified-filter-chip" onclick="toggleStudentVerifiedFilter(this)">
+              Solo Vendedor Verificado ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- Contenido de Ofertas y Comparador -->
+        <div style="padding:1rem;" id="student-tab-ofertas">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+            <strong style="font-size:0.95rem;" id="student-results-count">Mostrando 2 ofertas dentro de tu presupuesto (S/ 160)</strong>
+          </div>
+
+          <!-- Producto 1: Jerarquía 1° Costo real, 2° Promoción, 3° Opiniones + Verificado -->
+          <article class="student-product-card" data-total-price="139" data-verified="true">
+            <!-- 1° Costo real transparente -->
+            <div class="real-price-hero">
+              <span>S/ 139.00</span>
+              <span style="font-size:0.85rem; font-weight:600; color:var(--success-text);">Costo total (Envío S/ 0 incluido)</span>
+            </div>
+
+            <!-- 2° Promoción real con texto y color de alto contraste -->
+            <div style="margin:0.45rem 0;">
+              <span class="badge badge-success">Oferta real verificada: -26% vs. precio promedio 30 días (S/ 189)</span>
+            </div>
+
+            <h2 style="margin:0.45rem 0; font-size:1.08rem;">Audífonos Bluetooth Cancelación de Ruido StudioLite</h2>
+
+            <!-- Comparador de precios con etiquetas claras -->
+            <div class="price-comparator-box">
+              <strong>📊 Comparador transparente de precios:</strong>
+              <div style="display:flex; justify-content:space-between; margin-top:0.35rem;">
+                <span>• Marketplace Conecta (Final):</span>
+                <strong style="color:var(--success-text);">S/ 139.00</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; color:var(--text-secondary);">
+                <span>• Tiendas externas / Redes sociales:</span>
+                <span>S/ 175.00 – S/ 195.00 + envío</span>
+              </div>
+            </div>
+
+            <!-- 3° Opiniones + Insignia de Vendedor Verificado -->
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-top:0.65rem;">
+              <span class="badge badge-info">✓ Vendedor Verificado: TechCampus PE</span>
+              <span style="font-size:0.88rem; font-weight:600;">4.8/5 (94 opiniones de estudiantes)</span>
+            </div>
+
+            <div style="display:flex; gap:0.6rem; margin-top:0.85rem;">
+              <button class="btn btn-secondary" style="flex:1;" onclick="toggleWishlist('Audífonos StudioLite')">♡ Guardar</button>
+              <button class="btn btn-primary" style="flex:2;" onclick="showToast('Compra segura iniciada: S/ 139.00 exactos (sin cargos ocultos).')">Comprar por S/ 139</button>
+            </div>
+          </article>
+
+          <!-- Producto 2 -->
+          <article class="student-product-card" data-total-price="85" data-verified="true">
+            <div class="real-price-hero">
+              <span>S/ 85.00</span>
+              <span style="font-size:0.85rem; font-weight:600; color:var(--success-text);">Costo total (Envío S/ 5 incluido)</span>
+            </div>
+
+            <div style="margin:0.45rem 0;">
+              <span class="badge badge-success">Oferta real verificada: -15% real (Antes S/ 100)</span>
+            </div>
+
+            <h2 style="margin:0.45rem 0; font-size:1.08rem;">Soporte Ergonómico Plegable de Aluminio para Laptop</h2>
+
+            <div class="price-comparator-box">
+              <strong>📊 Comparador transparente de precios:</strong>
+              <div style="display:flex; justify-content:space-between; margin-top:0.35rem;">
+                <span>• Marketplace Conecta (Final):</span>
+                <strong style="color:var(--success-text);">S/ 85.00</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; color:var(--text-secondary);">
+                <span>• Referencia en redes sociales:</span>
+                <span>S/ 95.00 + S/ 15 envío</span>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-top:0.65rem;">
+              <span class="badge badge-info">✓ Vendedor Verificado: ErgoStudy</span>
+              <span style="font-size:0.88rem; font-weight:600;">4.9/5 (61 opiniones)</span>
+            </div>
+
+            <div style="display:flex; gap:0.6rem; margin-top:0.85rem;">
+              <button class="btn btn-secondary" style="flex:1;" onclick="toggleWishlist('Soporte Laptop Aluminio')">♡ Guardar</button>
+              <button class="btn btn-primary" style="flex:2;" onclick="showToast('Compra segura iniciada: S/ 85.00 exactos.')">Comprar por S/ 85</button>
+            </div>
+          </article>
+
+          <!-- Producto 3 (Se oculta si presupuesto < 220 para respetar el límite) -->
+          <article class="student-product-card" data-total-price="220" data-verified="true" style="display:none;">
+            <div class="real-price-hero">
+              <span>S/ 220.00</span>
+              <span style="font-size:0.85rem; font-weight:600; color:var(--success-text);">Costo total (Envío incluido)</span>
+            </div>
+            <div style="margin:0.45rem 0;">
+              <span class="badge badge-warning">Supera tu presupuesto actual de S/ 160</span>
+            </div>
+            <h2 style="margin:0.45rem 0; font-size:1.08rem;">Disco SSD Externo 1TB USB-C Alta Velocidad</h2>
+            <div style="display:flex; gap:0.6rem; margin-top:0.85rem;">
+              <button class="btn btn-primary" style="width:100%;" onclick="showToast('Producto agregado dentro de nuevo presupuesto.')">Comprar por S/ 220</button>
+            </div>
+          </article>
+
+          <!-- Reconocimiento: Lista de deseos y productos vistos anteriormente -->
+          <div class="card" style="background:var(--bg-subtle); margin-top:1rem;">
+            <h3 style="margin:0 0 0.5rem; font-size:0.98rem;">🔖 Tu Lista de Deseos y Vistos Recientemente</h3>
+            <ul style="margin:0; padding-left:1.2rem; font-size:0.88rem; color:var(--text-secondary);" id="student-wishlist-items">
+              <li><strong>En lista de deseos:</strong> Cuaderno Inteligente Reutilizable — S/ 59.00 (Precio estable)</li>
+              <li><strong>Visto ayer:</strong> Mochila Universitaria Porta Laptop — S/ 110.00</li>
+            </ul>
+            <p style="margin:0.5rem 0 0; font-size:0.82rem; color:var(--text-muted);">
+              ✓ Medio de pago y dirección universitaria guardados para compra rápida.
+            </p>
+          </div>
+        </div>
+
+        <!-- Barra inferior fija para operación con una mano -->
+        <nav class="student-bottom-bar" aria-label="Navegación rápida móvil">
+          <button class="student-bottom-btn active" onclick="showToast('Vista Inicio: Resumen de presupuesto activo.')">
+            <span>🏠</span>
+            <span>Inicio</span>
+          </button>
+          <button class="student-bottom-btn" onclick="showToast('Mostrando ofertas reales filtradas por tu presupuesto.')">
+            <span>🏷️</span>
+            <span>Ofertas</span>
+          </button>
+          <button class="student-bottom-btn" onclick="showToast('Alertas activas: Te avisaremos si el SSD 1TB baja a S/ 160.')">
+            <span>🔔</span>
+            <span>Alertas (1)</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEGMENTO 3: PROFESIONALES (RAPIDEZ, ESPECIFICACIONES Y PAGO SIN ERRORES)
+         ====================================================================== -->
+    <section id="seg-3" class="segment-view" aria-labelledby="seg3-heading">
+      <div class="ihc-context-banner">
+        <p><strong>Perfil 3 — Profesional:</strong> Búsqueda instantánea con sugerencias y filtros visibles de un toque, ficha escaneable (Precio y disponibilidad → Especificaciones, garantía y devolución), recompra directa e indicador de progreso de pago anti-doble clic.</p>
+        <span class="badge badge-info">Navegación por Teclado + Rapidez</span>
+      </div>
+
+      <!-- Menú de búsqueda rápida con carrito y recompra -->
+      <div class="pro-topbar">
+        <div class="pro-search-group">
+          <label for="pro-search" class="sr-only">Buscar equipo o accesorio profesional</label>
+          <input type="search" id="pro-search" class="pro-search-input" list="pro-suggestions" value="Monitor USB-C 27 pulgadas 4K" placeholder="Buscar por modelo, marca o especificación..." />
+          <datalist id="pro-suggestions">
+            <option value="Monitor USB-C 27 pulgadas 4K IPS"></option>
+            <option value="Teclado Mecánico Silencioso Inalámbrico"></option>
+            <option value="Docking Station Thunderbolt 4"></option>
+          </datalist>
+          <button class="btn btn-primary" onclick="showToast('Búsqueda instantánea aplicada.')">Buscar</button>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+          <button class="btn btn-secondary" onclick="triggerQuickReorder()">
+            ⚡ Recompra rápida (Tóner + Papel A4)
+          </button>
+          <button class="btn btn-secondary" onclick="document.getElementById('pro-checkout-panel').scrollIntoView({behavior:'smooth'})">
+            🛒 Carrito (<span id="pro-cart-qty">1</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Filtros simples siempre visibles y quitables con un toque -->
+      <div class="pro-visible-filters" role="region" aria-label="Filtros activos">
+        <span style="font-weight:700; font-size:0.9rem;">Filtros activos (1 toque para quitar):</span>
+        <button class="chip-removable" onclick="removeProChip(this)">Entrega Hoy / Mañana ✕</button>
+        <button class="chip-removable" onclick="removeProChip(this)">Garantía oficial &ge; 2 años ✕</button>
+        <button class="chip-removable" onclick="removeProChip(this)">Factura electrónica ✕</button>
+      </div>
+
+      <!-- Flujo: Filtro -> Elección -> Pago -->
+      <div class="pro-layout">
+        <!-- Columna Elección: Jerarquía Precio/Disponibilidad -> Especificaciones/Garantía/Devolución -->
+        <article class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:1rem; border-bottom:1px solid var(--border-color); padding-bottom:1rem;">
+            <div>
+              <span class="badge badge-success" style="margin-bottom:0.4rem;">✓ En stock inmediato • Entrega mañana antes de 1:00 PM</span>
+              <h1 id="seg3-heading" style="margin:0.2rem 0; font-size:1.35rem;">Monitor Profesional ProView 27" 4K UHD USB-C (65W)</h1>
+              <p style="margin:0.25rem 0 0; color:var(--text-secondary);">Vendido por <strong>ProTech Oficial</strong> • Emitimos Factura RUC</p>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:1.85rem; font-weight:800; color:var(--text-primary);">S/ 1,290.00</div>
+              <div style="font-size:0.85rem; color:var(--success-text); font-weight:700;">Precio final con IGV y envío gratis</div>
+            </div>
+          </div>
+
+          <!-- Garantía y devolución explícitas -->
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:0.75rem; margin:1rem 0;">
+            <div style="background:var(--bg-subtle); padding:0.75rem; border-radius:var(--radius-sm);">
+              <strong>🛡️ Garantía directa:</strong>
+              <p style="margin:0.2rem 0 0; font-size:0.88rem;">36 meses con cambio inmediato en oficina.</p>
+            </div>
+            <div style="background:var(--bg-subtle); padding:0.75rem; border-radius:var(--radius-sm);">
+              <strong>↩️ Devolución sin costo:</strong>
+              <p style="margin:0.2rem 0 0; font-size:0.88rem;">30 días gratis con recojo a domicilio y reembolso en 24h.</p>
+            </div>
+          </div>
+
+          <!-- Especificaciones completas de manera simple y escaneable -->
+          <h2 style="font-size:1.05rem; margin:1rem 0 0.4rem;">Especificaciones técnicas clave</h2>
+          <table class="specs-table">
+            <tbody>
+              <tr>
+                <th>Panel y Resolución</th>
+                <td>27" IPS Antirreflejo • 3840 × 2160 (4K UHD) • 99% sRGB</td>
+              </tr>
+              <tr>
+                <th>Conectividad un cable</th>
+                <td>1× USB-C (Video + Datos + Carga 65W para laptop), 2× HDMI 2.0, 1× DisplayPort</td>
+              </tr>
+              <tr>
+                <th>Ergonomía</th>
+                <td>Ajuste de altura (130 mm), giro vertical (Pivot 90°), inclinación y soporte VESA</td>
+              </tr>
+              <tr>
+                <th>Contenido de caja</th>
+                <td>Monitor, base ergonómica, cable USB-C a USB-C, cable HDMI y certificado de garantía</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- Columna Pago y Edición rápida de carrito -->
+        <aside class="card" id="pro-checkout-panel">
+          <h2 style="margin:0 0 0.75rem; font-size:1.15rem;">Resumen y Pago Rápido</h2>
+
+          <!-- Control del usuario: edición rápida del carrito -->
+          <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-subtle); padding:0.75rem; border-radius:var(--radius-sm); margin-bottom:1rem;">
+            <div>
+              <strong>Monitor ProView 27" 4K</strong>
+              <div style="font-size:0.85rem; color:var(--text-secondary);">S/ 1,290.00 c/u</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:0.4rem;">
+              <button class="btn btn-secondary" style="padding:0.3rem 0.7rem; min-height:38px;" aria-label="Reducir cantidad" onclick="updateProQty(-1)">−</button>
+              <strong id="pro-qty-display" style="min-width:24px; text-align:center;">1</strong>
+              <button class="btn btn-secondary" style="padding:0.3rem 0.7rem; min-height:38px;" aria-label="Aumentar cantidad" onclick="updateProQty(1)">+</button>
+            </div>
+          </div>
+
+          <!-- Reconocimiento: Datos guardados para compra en un paso -->
+          <div style="font-size:0.9rem; margin-bottom:1rem; padding:0.75rem; border:1px solid var(--border-color); border-radius:var(--radius-sm);">
+            <div><strong>📍 Entrega guardada:</strong> Av. Javier Prado Este 4200, Of. 802</div>
+            <div style="margin-top:0.3rem;"><strong>💳 Pago guardado:</strong> Visa Corporativa •••• 4821</div>
+            <div style="margin-top:0.3rem;"><strong>🧾 Comprobante:</strong> Factura RUC 20601234567</div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; font-size:1.15rem; font-weight:800; margin-bottom:1rem;">
+            <span>Total a pagar:</span>
+            <span id="pro-total-amount">S/ 1,290.00</span>
+          </div>
+
+          <!-- Consistencia: Botón de compra siempre del mismo color primario -->
+          <button class="btn btn-primary" style="width:100%; font-size:1.05rem;" id="pro-pay-btn" onclick="processProPayment()">
+            Confirmar y Pagar Ahora
+          </button>
+
+          <!-- Prevención de errores: Visibilidad del estado del pago para evitar clics repetidos -->
+          <div class="payment-stepper" role="status" aria-live="polite">
+            <div class="pay-step" id="pay-step-1">1. Verificando</div>
+            <div class="pay-step" id="pay-step-2">2. Procesando pago</div>
+            <div class="pay-step" id="pay-step-3">3. Compra confirmada</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEGMENTO 4: EMPRENDEDORES (RUTA GUIADA, CALCULADORA Y ASISTENCIA)
+         ====================================================================== -->
+    <section id="seg-4" class="segment-view" aria-labelledby="seg4-heading">
+      <div class="ihc-context-banner">
+        <p><strong>Perfil 4 — Emprendedor:</strong> Flujo <em>Cálculo → Ganancia → Publicación → Asistencia</em>, barra de progreso con etiqueta explícita del siguiente paso, requisitos en lenguaje cotidiano, calculadora de ganancia neta con alerta de precio bajo y asistente con borrador.</p>
+        <span class="badge badge-success">Lenguaje Simple + Sin Tecnicismos</span>
+      </div>
+
+      <!-- Barra de progreso de la ruta con etiqueta explícita del siguiente paso -->
+      <div class="entrepreneur-route-bar">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+          <h1 id="seg4-heading" style="margin:0; font-size:1.25rem;">Tu Ruta para Empezar a Vender</h1>
+          <span class="badge badge-info" id="route-next-label">Paso 2 de 4: Siguiente paso → Calcular tu ganancia neta</span>
+        </div>
+
+        <div class="route-steps">
+          <div class="route-step-pill completed">1. Cálculo de costos ✓</div>
+          <div class="route-step-pill active">2. Ganancia neta (Actual)</div>
+          <div class="route-step-pill">3. Publicación guiada</div>
+          <div class="route-step-pill">4. Asistencia activa</div>
+        </div>
+      </div>
+
+      <!-- Jerarquía 1°: Requisitos faltantes de la ruta explicados en lenguaje simple -->
+      <div class="card" style="margin-bottom:1.25rem;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+          <h2 style="margin:0; font-size:1.15rem;">Requisitos para activar tu tienda (Progreso: <span id="checklist-progress-text">2 de 3 listos</span>)</h2>
+          <span class="badge badge-warning" id="checklist-status-badge">Falta 1 requisito sencillo</span>
+        </div>
+
+        <div class="checklist-item">
+          <input type="checkbox" id="req-1" checked onchange="updateEntrepreneurChecklist()" />
+          <label for="req-1" style="cursor:pointer;">
+            <strong>1. Documento de identidad o RUC básico (Completado)</strong><br />
+            <span style="color:var(--text-secondary); font-size:0.9rem;">Solo sirve para verificar que eres una persona real y proteger tus cobros. No necesitas constituir una empresa para empezar.</span>
+          </label>
+        </div>
+
+        <div class="checklist-item">
+          <input type="checkbox" id="req-2" checked onchange="updateEntrepreneurChecklist()" />
+          <label for="req-2" style="cursor:pointer;">
+            <strong>2. Cuenta bancaria o billetera digital donde recibirás tu dinero (Completado)</strong><br />
+            <span style="color:var(--text-secondary); font-size:0.9rem;">Aquí depositaremos tus ganancias netas 24 horas después de que el cliente reciba su pedido.</span>
+          </label>
+        </div>
+
+        <div class="checklist-item">
+          <input type="checkbox" id="req-3" onchange="updateEntrepreneurChecklist()" />
+          <label for="req-3" style="cursor:pointer;">
+            <strong>3. Definir el precio y publicar tu primer producto (Pendiente — Hazlo abajo)</strong><br />
+            <span style="color:var(--text-secondary); font-size:0.9rem;">Usa la calculadora y el asistente de abajo. Puedes guardar un borrador antes de hacerlo público.</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Funcionalidades clave: Calculadora de ganancias + Asistencia de publicación -->
+      <div class="entrepreneur-grid">
+        <!-- Calculadora de ganancias -->
+        <div class="card">
+          <h2 style="margin:0 0 0.35rem; font-size:1.15rem;">🧮 Calculadora de Ganancia Neta</h2>
+          <p style="margin:0 0 1rem; color:var(--text-secondary); font-size:0.92rem;">
+            Conoce exactamente cuánto dinero limpio recibirás en tu cuenta por cada venta.
+          </p>
+
+          <div class="form-field">
+            <label for="calc-cost">¿Cuánto te cuesta producir o comprar el producto? (S/)</label>
+            <input type="number" id="calc-cost" class="form-input" value="35" min="1" oninput="calculateEntrepreneurProfit()" />
+          </div>
+
+          <div class="form-field">
+            <label for="calc-price">Precio al que quieres venderlo al público (S/) — Recomendado: S/ 65.00</label>
+            <input type="number" id="calc-price" class="form-input" value="65" min="1" oninput="calculateEntrepreneurProfit()" />
+          </div>
+
+          <!-- Alerta preventiva por precio menor al recomendado -->
+          <div id="low-price-alert" style="display:none; background:var(--danger-bg); border:1.5px solid var(--danger-border); color:var(--danger-text); padding:0.75rem; border-radius:var(--radius-sm); margin-bottom:1rem; font-size:0.9rem;">
+            <strong>⚠️ Alerta preventiva de precio bajo:</strong> El precio ingresado es menor al recomendado (S/ 55.00). Podrías tener margen muy bajo o pérdida tras cubrir costos.
+          </div>
+
+          <!-- Perceptible: Resultados de la calculadora en texto explícito -->
+          <div style="background:var(--bg-subtle); padding:1rem; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.35rem;">
+              <span>Precio de venta al cliente:</span>
+              <strong id="res-sale">S/ 65.00</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.35rem; color:var(--text-secondary);">
+              <span>Comisión de plataforma (8% transparente):</span>
+              <span id="res-fee">- S/ 5.20</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.65rem; color:var(--text-secondary);">
+              <span>Costo de producción ingresado:</span>
+              <span id="res-cost">- S/ 35.00</span>
+            </div>
+            <div style="border-top:2px solid var(--border-strong); padding-top:0.6rem; font-size:1.05rem;">
+              <strong style="color:var(--success-text);" id="res-net-text">
+                Resultado: Tu ganancia neta libre será de S/ 24.80 por cada unidad vendida.
+              </strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Asistencia de publicación -->
+        <div class="card">
+          <h2 style="margin:0 0 0.35rem; font-size:1.15rem;">✨ Asistente de Publicación Guiada</h2>
+          <p style="margin:0 0 1rem; color:var(--text-secondary); font-size:0.92rem;">
+            Escribe el nombre de tu producto y te ayudamos a redactar una descripción clara y sugerir un precio competitivo.
+          </p>
+
+          <div class="form-field">
+            <label for="assist-prod-name">Nombre del producto</label>
+            <div style="display:flex; gap:0.5rem;">
+              <input type="text" id="assist-prod-name" class="form-input" value="Cartera Artesanal de Cuero Vegano" />
+              <button type="button" class="btn btn-secondary" onclick="generateProductAssistance()">Sugerir texto y precio</button>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="assist-prod-desc">Descripción sugerida (editable)</label>
+            <textarea id="assist-prod-desc" class="form-input" rows="3">Cartera artesanal elaborada a mano con cuero vegano resistente al agua. Incluye compartimento interno acolchado, cierre seguro y correa ajustable. Envío protegido en caja.</textarea>
+          </div>
+
+          <div style="background:var(--info-bg); color:var(--info-text); padding:0.65rem 0.85rem; border-radius:var(--radius-sm); font-size:0.9rem; margin-bottom:1rem;" id="assist-price-suggestion">
+            💡 <strong>Sugerencia del asistente:</strong> Productos similares se venden entre <strong>S/ 62.00 y S/ 70.00</strong>.
+          </div>
+
+          <!-- Control del usuario: Guardar borrador + Publicar -->
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:space-between;">
+            <button type="button" class="btn btn-secondary" onclick="saveEntrepreneurDraft()">
+              💾 Guardar borrador
+            </button>
+            <button type="button" class="btn btn-primary" onclick="publishEntrepreneurProduct()">
+              🚀 Publicar producto ahora
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEGMENTO 5: ADULTOS MAYORES (TEXTO ESCALABLE AL 250%, LENGUAJE COTIDIANO)
+         ====================================================================== -->
+    <section id="seg-5" class="segment-view senior-root" aria-labelledby="seg5-heading">
+      <!-- Barra de accesibilidad: Ampliación de texto hasta 250% sin romper layout -->
+      <div class="senior-a11y-toolbar" role="region" aria-label="Control de tamaño de letra">
+        <div>
+          <strong>Tamaño de letra (Ampliable hasta 250%):</strong>
+          <div style="font-size:0.85em; color:#e2e8f0;">Elija el tamaño con el que lea más cómodo</div>
+        </div>
+        <div class="senior-zoom-controls">
+          <button class="senior-zoom-btn active" onclick="setSeniorZoom(1, this)">Normal (100%)</button>
+          <button class="senior-zoom-btn" onclick="setSeniorZoom(1.4, this)">Grande (140%)</button>
+          <button class="senior-zoom-btn" onclick="setSeniorZoom(1.9, this)">Muy Grande (190%)</button>
+          <button class="senior-zoom-btn" onclick="setSeniorZoom(2.5, this)">Máximo (250%)</button>
+        </div>
+      </div>
+
+      <!-- Navegación y Consistencia: Volver e Inicio siempre en los mismos lugares, icono + texto grande -->
+      <nav class="senior-consistent-nav" aria-label="Navegación principal">
+        <button class="senior-btn-big senior-btn-nav" onclick="seniorGoBack()">
+          ⬅️ Volver al paso anterior
+        </button>
+        <button class="senior-btn-big senior-btn-nav" onclick="seniorGoHome()">
+          🏠 Ir al Inicio
+        </button>
+      </nav>
+
+      <!-- Organización: 3 Etapas claras -->
+      <div class="senior-stages" role="tablist" aria-label="Secciones principales">
+        <button class="senior-stage-tab active" id="stab-comprar" onclick="switchSeniorStage('comprar')">
+          1. 🛒 Comprar
+        </button>
+        <button class="senior-stage-tab" id="stab-pedidos" onclick="switchSeniorStage('pedidos')">
+          2. 📦 Mis Pedidos
+        </button>
+        <button class="senior-stage-tab" id="stab-ayuda" onclick="switchSeniorStage('ayuda')">
+          3. 🤝 Ayuda
+        </button>
+      </div>
+
+      <!-- ETAPA 1: COMPRAR (GUÍA PASO A PASO CON CONFIRMACIÓN POR CADA DATO) -->
+      <div id="senior-stage-comprar">
+        <!-- Barra de progreso visible -->
+        <div class="senior-step-box" style="background:#eff6ff; border-color:#0044aa;">
+          <h1 id="seg5-heading" style="margin:0 0 0.4rem; font-size:1.35em;">Compra Guiada Paso a Paso (Sin límite de tiempo)</h1>
+          <p style="margin:0; font-weight:700; color:#0044aa;" id="senior-progress-label">
+            Paso 1 de 4: Elija qué desea comprar hoy
+          </p>
+        </div>
+
+        <!-- PASO 1: Categorías con imagen clara y texto grande -->
+        <div id="senior-step-1" class="senior-step-box">
+          <div class="senior-help-callout">
+            💡 <strong>Ayuda en este paso:</strong> Toque uno de los cuadros grandes de abajo para elegir su producto. No se cobrará nada todavía.
+          </div>
+
+          <h2 style="margin:0 0 0.75rem; font-size:1.2em;">Categorías de productos principales:</h2>
+          <div class="senior-category-grid">
+            <button class="senior-cat-card selected" onclick="selectSeniorProduct('Tensiómetro Digital de Brazo Automático', 'S/ 120.00')">
+              <div class="senior-cat-illus" aria-hidden="true">
+                <!-- Ilustración SVG accesible -->
+                <svg width="72" height="72" viewBox="0 0 64 64" fill="none">
+                  <rect x="14" y="10" width="36" height="44" rx="6" fill="#0044aa"/>
+                  <rect x="20" y="16" width="24" height="16" rx="3" fill="#ffffff"/>
+                  <circle cx="32" cy="42" r="5" fill="#facc15"/>
+                </svg>
+              </div>
+              <strong style="font-size:1.1em;">Salud y Bienestar</strong>
+              <span>Tensiómetro Digital de Brazo — <strong>S/ 120.00</strong></span>
+            </button>
+
+            <button class="senior-cat-card" onclick="selectSeniorProduct('Hervidor Eléctrico Apagado Automático 1.7L', 'S/ 85.00')">
+              <div class="senior-cat-illus" aria-hidden="true">
+                <svg width="72" height="72" viewBox="0 0 64 64" fill="none">
+                  <path d="M20 18H42L46 48H16L20 18Z" fill="#0044aa"/>
+                  <path d="M44 24H52V38H45" stroke="#0044aa" stroke-width="4"/>
+                  <rect x="24" y="12" width="14" height="6" rx="2" fill="#facc15"/>
+                </svg>
+              </div>
+              <strong style="font-size:1.1em;">Hogar y Cocina</strong>
+              <span>Hervidor Eléctrico Seguro — <strong>S/ 85.00</strong></span>
+            </button>
+          </div>
+
+          <div class="senior-confirm-row">
+            <p style="margin:0 0 0.75rem;">
+              <strong>Producto elegido:</strong> <span id="senior-chosen-prod">Tensiómetro Digital de Brazo Automático</span> (<strong id="senior-chosen-price">S/ 120.00</strong>)
+            </p>
+            <button class="senior-btn-big senior-btn-primary" style="width:100%;" onclick="goToSeniorStep(2)">
+              Continuar al Paso 2: Confirmar Dirección ➡️
+            </button>
+          </div>
+        </div>
+
+        <!-- PASO 2: Confirmación explícita de dirección -->
+        <div id="senior-step-2" class="senior-step-box" style="display:none;">
+          <div class="senior-help-callout">
+            💡 <strong>Ayuda en este paso:</strong> Revise con calma la dirección donde llevaremos su paquete. Si desea cambiarla, presione el botón blanco.
+          </div>
+
+          <h2 style="margin:0 0 0.75rem; font-size:1.2em;">¿Es correcta esta dirección de entrega?</h2>
+          <div class="senior-confirm-row">
+            <p style="margin:0;"><strong>Dirección guardada:</strong></p>
+            <p style="margin:0.35rem 0; font-size:1.1em;" id="senior-address-display">Jr. Los Tulipanes 345, Depto. 201 — San Borja, Lima</p>
+            <p style="margin:0;"><strong>Teléfono de contacto:</strong> 987 654 321</p>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:1rem;">
+            <button class="senior-btn-big senior-btn-nav" style="flex:1 1 220px;" onclick="editSeniorAddress()">
+              ✏️ Cambiar dirección
+            </button>
+            <button class="senior-btn-big senior-btn-primary" style="flex:1 1 260px;" onclick="goToSeniorStep(3)">
+              ✓ Sí, es correcta. Continuar ➡️
+            </button>
+          </div>
+        </div>
+
+        <!-- PASO 3: Selección y confirmación de medio de pago -->
+        <div id="senior-step-3" class="senior-step-box" style="display:none;">
+          <div class="senior-help-callout">
+            💡 <strong>Ayuda en este paso:</strong> Puede pagar en efectivo cuando reciba el producto en su casa, o con su tarjeta. No se cobrará nada aún.
+          </div>
+
+          <h2 style="margin:0 0 0.75rem; font-size:1.2em;">Elija cómo desea pagar:</h2>
+
+          <div class="senior-confirm-row">
+            <label style="display:flex; align-items:center; gap:0.75rem; cursor:pointer; margin-bottom:0.85rem;">
+              <input type="radio" name="senior-pay" value="Pago en efectivo al recibir en casa" checked style="width:26px; height:26px;" onchange="setSeniorPayMethod(this.value)" />
+              <span><strong>Pago en efectivo al recibir en casa</strong> (Recomendado, sin usar tarjetas)</span>
+            </label>
+
+            <label style="display:flex; align-items:center; gap:0.75rem; cursor:pointer;">
+              <input type="radio" name="senior-pay" value="Tarjeta de Débito terminada en 1904" style="width:26px; height:26px;" onchange="setSeniorPayMethod(this.value)" />
+              <span><strong>Tarjeta de Débito terminada en 1904</strong></span>
+            </label>
+          </div>
+
+          <button class="senior-btn-big senior-btn-primary" style="width:100%;" onclick="goToSeniorStep(4)">
+            Revisar Resumen Final ➡️
+          </button>
+        </div>
+
+        <!-- PASO 4: Resumen visible y control total antes de confirmar -->
+        <div id="senior-step-4" class="senior-step-box" style="display:none;">
+          <div class="senior-help-callout" style="background:#dcfce7; border-color:#15803d; color:#14532d;">
+            🛡️ <strong>Tranquilidad garantizada:</strong> Revise todos los datos abajo. Nada se cobra ni se envía hasta que usted presione el botón verde <strong>"Confirmar y Realizar Pedido"</strong>.
+          </div>
+
+          <h2 style="margin:0 0 0.75rem; font-size:1.2em;">Resumen completo de su compra:</h2>
+
+          <div class="senior-confirm-row">
+            <p style="margin:0.35rem 0;"><strong>1. Producto:</strong> <span id="sum-prod">Tensiómetro Digital de Brazo Automático</span></p>
+            <p style="margin:0.35rem 0;"><strong>2. Entrega en:</strong> <span id="sum-addr">Jr. Los Tulipanes 345, Depto. 201 — San Borja, Lima</span></p>
+            <p style="margin:0.35rem 0;"><strong>3. Forma de pago:</strong> <span id="sum-pay">Pago en efectivo al recibir en casa</span></p>
+            <p style="margin:0.35rem 0;"><strong>4. Costo de envío:</strong> Gratis (S/ 0.00)</p>
+            <hr />
+            <p style="margin:0.5rem 0 0; font-size:1.2em;"><strong>Total final a pagar:</strong> <span id="sum-total">S/ 120.00</span></p>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:1rem;">
+            <button class="senior-btn-big senior-btn-nav" style="flex:1 1 200px;" onclick="goToSeniorStep(3)">
+              ⬅️ Volver y corregir
+            </button>
+            <button class="senior-btn-big senior-btn-confirm" style="flex:2 1 280px;" onclick="confirmSeniorOrder()">
+              ✓ Confirmar y Realizar Pedido
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ETAPA 2: MIS PEDIDOS -->
+      <div id="senior-stage-pedidos" class="senior-step-box" style="display:none;">
+        <h2 style="margin:0 0 0.75rem;">Mis Pedidos Realizados</h2>
+        <div class="senior-confirm-row" id="senior-orders-list">
+          <span class="badge badge-success" style="font-size:0.9em; margin-bottom:0.5rem;">Estado: Entregado correctamente</span>
+          <p style="margin:0.3rem 0;"><strong>Pastillero Semanal con Alarma</strong> — S/ 45.00</p>
+          <p style="margin:0.3rem 0;">Entregado el viernes pasado en su domicilio.</p>
+        </div>
+      </div>
+
+      <!-- ETAPA 3: AYUDA EN LENGUAJE COTIDIANO -->
+      <div id="senior-stage-ayuda" class="senior-step-box" style="display:none;">
+        <h2 style="margin:0 0 0.75rem;">Centro de Ayuda y Acompañamiento</h2>
+        <p>Si tiene alguna duda o prefiere hablar con una persona amable que lo guíe por teléfono paso a paso:</p>
+        <div class="senior-confirm-row">
+          <p style="margin:0 0 0.75rem;"><strong>📞 Línea gratuita de atención preferente:</strong> 0800-123-456</p>
+          <button class="senior-btn-big senior-btn-primary" onclick="showToast('Solicitud recibida: Un asesor lo llamará en menos de 2 minutos.')">
+            📞 Solicitar que me llamen ahora
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MODAL DE CONFIRMACIÓN EXPLÍCITA (PREVENCIÓN DE ERRORES SEGMENTO 1)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h2 id="modal-title" style="margin:0 0 0.5rem; font-size:1.25rem;">Confirmar acción sobre pedido</h2>
+      <p id="modal-desc" style="color:var(--text-secondary); margin:0 0 1.25rem;">
+        ¿Estás seguro de ejecutar esta acción?
+      </p>
+      <div style="display:flex; justify-content:space-between; gap:1.5rem;">
+        <button class="btn btn-secondary" onclick="closeOrderConfirmModal()">Cancelar y volver</button>
+        <button class="btn btn-primary" id="modal-confirm-btn">Sí, confirmar acción</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR DE NOTIFICACIONES ACCESIBLES (SIN ALERT()) -->
+  <div class="toast-container" id="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT MÍNIMO PARA NAVEGACIÓN DE SEGMENTOS E INTERACCIONES DE PRUEBA
+       ======================================================================== -->
+  <script>
+    /* 1. Cambio entre los 5 segmentos del selector superior */
+    function switchSegment(targetId, btnElement) {
+      document.querySelectorAll('.segment-view').forEach(view => view.classList.remove('active'));
+      document.querySelectorAll('.segment-tab').forEach(tab => tab.setAttribute('aria-selected', 'false'));
+
+      document.getElementById(targetId).classList.add('active');
+      btnElement.setAttribute('aria-selected', 'true');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* Sistema de notificaciones accesible (reemplazo seguro de alert()) */
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()" style="background:none;border:none;color:#93c5fd;font-weight:700;cursor:pointer;" aria-label="Cerrar notificación">✕</button>`;
+      container.appendChild(toast);
+      setTimeout(() => { if (toast.parentElement) toast.remove(); }, 4500);
+    }
+
+    /* ======================================================================
+       LÓGICA SEGMENTO 1: PEQUEÑOS COMERCIANTES
+       ====================================================================== */
+    function switchMerchantTab(subId, btn) {
+      document.querySelectorAll('.merchant-subview').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('.merchant-nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(subId).style.display = 'block';
+      if (btn) btn.classList.add('active');
+    }
+
+    function filterMerchantOrders() {
+      const statusVal = document.getElementById('order-status-filter').value;
+      const dateVal = document.getElementById('order-date-filter').value;
+      document.querySelectorAll('.order-unified-card').forEach(card => {
+        const matchStatus = (statusVal === 'todos' || card.dataset.status === statusVal);
+        const matchDate = (dateVal === 'todas' || card.dataset.date === dateVal);
+        card.style.display = (matchStatus && matchDate) ? 'grid' : 'none';
+      });
+    }
+
+    function resetMerchantFilters() {
+      document.getElementById('order-status-filter').value = 'todos';
+      document.getElementById('order-date-filter').value = 'todas';
+      filterMerchantOrders();
+    }
+
+    let pendingDecision = null;
+    function openOrderConfirmModal(cardId, badgeId, actionsId, actionType, orderCode) {
+      pendingDecision = { cardId, badgeId, actionsId, actionType, orderCode };
+      document.getElementById('modal-title').textContent = `Confirmar: ${actionType} pedido ${orderCode}`;
+      document.getElementById('modal-desc').textContent =
+        actionType === 'Aceptar'
+          ? `Al confirmar, se notificará al cliente que el pedido ${orderCode} está siendo preparado y se descontará el stock.`
+          : `Al rechazar el pedido ${orderCode}, se reembolsará automáticamente al cliente. Esta acción requiere tu confirmación.`;
+
+      const confirmBtn = document.getElementById('modal-confirm-btn');
+      confirmBtn.className = actionType === 'Aceptar' ? 'btn btn-success' : 'btn btn-danger';
+      confirmBtn.textContent = `Sí, ${actionType} pedido`;
+      confirmBtn.onclick = executeOrderDecision;
+
+      document.getElementById('confirm-modal').classList.add('open');
+    }
+
+    function closeOrderConfirmModal() {
+      document.getElementById('confirm-modal').classList.remove('open');
+      pendingDecision = null;
+    }
+
+    function executeOrderDecision() {
+      if (!pendingDecision) return;
+      const { cardId, badgeId, actionsId, actionType, orderCode } = pendingDecision;
+      const card = document.getElementById(cardId);
+      const badge = document.getElementById(badgeId);
+      const actions = document.getElementById(actionsId);
+
+      if (actionType === 'Aceptar') {
+        card.dataset.status = 'En camino';
+        badge.className = 'badge badge-info';
+        badge.textContent = 'Estado: En camino (Aceptado)';
+        actions.innerHTML = '<span class="badge badge-success">✓ Pedido aceptado y en preparación</span>';
+        showToast(`Pedido ${orderCode} aceptado correctamente.`);
+      } else {
+        card.dataset.status = 'Rechazado';
+        badge.className = 'badge badge-danger';
+        badge.textContent = 'Estado: Rechazado';
+        actions.innerHTML = '<span class="badge badge-danger">✕ Pedido rechazado con confirmación</span>';
+        showToast(`Pedido ${orderCode} rechazado.`);
+      }
+
+      // Actualizar contadores visibles
+      const remaining = document.querySelectorAll('.order-unified-card[data-status="Por atender"]').length;
+      document.getElementById('merchant-new-count').textContent = `${remaining} nuevos`;
+      document.getElementById('kpi-pending-num').textContent = remaining;
+      document.getElementById('alert-pending-text').textContent = `${remaining} pedidos por atender`;
+
+      closeOrderConfirmModal();
+    }
+
+    function sendQuickReply(inputId, clientName) {
+      const input = document.getElementById(inputId);
+      if (!input.value.trim()) {
+        showToast('Escribe un mensaje antes de enviar.');
+        return;
+      }
+      showToast(`Respuesta enviada a ${clientName}: "${input.value}"`);
+      input.value = '';
+    }
+
+    const pauseState = { 1: false, 2: true };
+    function toggleProductPause(id) {
+      pauseState[id] = !pauseState[id];
+      const card = document.getElementById(`inv-card-${id}`);
+      const status = document.getElementById(`inv-status-${id}`);
+      const btn = document.getElementById(`inv-btn-${id}`);
+
+      if (pauseState[id]) {
+        card.classList.add('product-paused');
+        status.className = 'badge badge-warning';
+        status.textContent = 'Pausado temporalmente';
+        btn.className = 'btn btn-primary';
+        btn.textContent = '↩️ Deshacer pausa (Reactivar)';
+        showToast('Publicación pausada. No recibirás pedidos mientras esté pausada.');
+      } else {
+        card.classList.remove('product-paused');
+        status.className = 'badge badge-success';
+        status.textContent = 'Publicado • Activo';
+        btn.className = 'btn btn-secondary';
+        btn.textContent = '⏸️ Pausar publicación';
+        showToast('Pausa deshecha: El producto vuelve a estar visible.');
+      }
+    }
+
+    /* ======================================================================
+       LÓGICA SEGMENTO 2: ESTUDIANTES
+       ====================================================================== */
+    function updateStudentBudget(val) {
+      const budget = Number(val);
+      document.getElementById('student-budget-label').textContent = `S/ ${budget}`;
+      let visibleCount = 0;
+
+      document.querySelectorAll('.student-product-card').forEach(card => {
+        const price = Number(card.dataset.totalPrice);
+        if (price <= budget) {
+          card.style.display = 'block';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('student-results-count').textContent =
+        `Mostrando ${visibleCount} oferta(s) dentro de tu presupuesto (S/ ${budget})`;
+    }
+
+    function setStudentBudgetPreset(val) {
+      const slider = document.getElementById('student-budget-range');
+      slider.value = val;
+      updateStudentBudget(val);
+      showToast(`Presupuesto ajustado a S/ ${val} (envío incluido).`);
+    }
+
+    function toggleStudentVerifiedFilter(chip) {
+      chip.remove();
+      showToast('Filtro "Solo Vendedor Verificado" quitado con un toque.');
+    }
+
+    function toggleWishlist(itemName) {
+      const list = document.getElementById('student-wishlist-items');
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>Guardado ahora:</strong> ${itemName}`;
+      list.prepend(li);
+      showToast(`"${itemName}" agregado a tu lista de deseos.`);
+    }
+
+    /* ======================================================================
+       LÓGICA SEGMENTO 3: PROFESIONALES
+       ====================================================================== */
+    let proQty = 1;
+    function updateProQty(delta) {
+      proQty = Math.max(1, proQty + delta);
+      document.getElementById('pro-qty-display').textContent = proQty;
+      document.getElementById('pro-cart-qty').textContent = proQty;
+      const total = (1290 * proQty).toLocaleString('es-PE', { minimumFractionDigits: 2 });
+      document.getElementById('pro-total-amount').textContent = `S/ ${total}`;
+    }
+
+    function removeProChip(chip) {
+      chip.remove();
+      showToast('Filtro eliminado instantáneamente.');
+    }
+
+    function triggerQuickReorder() {
+      showToast('⚡ Recompra rápida cargada: Tóner Original + Papel A4 (Último pedido con Factura RUC).');
+    }
+
+    let isPaying = false;
+    function processProPayment() {
+      if (isPaying) return;
+      isPaying = true;
+      const btn = document.getElementById('pro-pay-btn');
+      const s1 = document.getElementById('pay-step-1');
+      const s2 = document.getElementById('pay-step-2');
+      const s3 = document.getElementById('pay-step-3');
+
+      btn.disabled = true;
+      btn.textContent = 'Procesando pago seguro (No cerrar)...';
+      s1.className = 'pay-step current';
+
+      setTimeout(() => {
+        s1.className = 'pay-step done';
+        s2.className = 'pay-step current';
+      }, 650);
+
+      setTimeout(() => {
+        s2.className = 'pay-step done';
+        s3.className = 'pay-step done';
+        btn.disabled = false;
+        btn.textContent = '✓ Compra Confirmada — Ver Comprobante';
+        showToast('Pago confirmado con éxito. Factura enviada a tu correo corporativo.');
+        isPaying = false;
+      }, 1400);
+    }
+
+    /* ======================================================================
+       LÓGICA SEGMENTO 4: EMPRENDEDORES
+       ====================================================================== */
+    function updateEntrepreneurChecklist() {
+      const checks = [
+        document.getElementById('req-1').checked,
+        document.getElementById('req-2').checked,
+        document.getElementById('req-3').checked
+      ];
+      const completed = checks.filter(Boolean).length;
+      document.getElementById('checklist-progress-text').textContent = `${completed} de 3 listos`;
+
+      const badge = document.getElementById('checklist-status-badge');
+      const nextLabel = document.getElementById('route-next-label');
+      if (completed === 3) {
+        badge.className = 'badge badge-success';
+        badge.textContent = '¡Todos los requisitos completos!';
+        nextLabel.textContent = 'Paso 4 de 4: Tienda lista y con asistencia activa ✓';
+      } else {
+        badge.className = 'badge badge-warning';
+        badge.textContent = `Falta ${3 - completed} requisito sencillo`;
+        nextLabel.textContent = 'Paso 3 de 4: Siguiente paso → Publicar tu primer producto';
+      }
+    }
+
+    function calculateEntrepreneurProfit() {
+      const cost = Number(document.getElementById('calc-cost').value) || 0;
+      const price = Number(document.getElementById('calc-price').value) || 0;
+      const fee = price * 0.08;
+      const net = price - fee - cost;
+
+      document.getElementById('res-sale').textContent = `S/ ${price.toFixed(2)}`;
+      document.getElementById('res-fee').textContent = `- S/ ${fee.toFixed(2)}`;
+      document.getElementById('res-cost').textContent = `- S/ ${cost.toFixed(2)}`;
+
+      const netText = document.getElementById('res-net-text');
+      const alertBox = document.getElementById('low-price-alert');
+
+      if (price < 55) {
+        alertBox.style.display = 'block';
+      } else {
+        alertBox.style.display = 'none';
+      }
+
+      if (net >= 0) {
+        netText.style.color = 'var(--success-text)';
+        netText.textContent = `Resultado: Tu ganancia neta libre será de S/ ${net.toFixed(2)} por cada unidad vendida.`;
+      } else {
+        netText.style.color = 'var(--danger-text)';
+        netText.textContent = `Resultado: Tendrías una pérdida de S/ ${Math.abs(net).toFixed(2)} por unidad. Sube el precio de venta.`;
+      }
+    }
+
+    function generateProductAssistance() {
+      const name = document.getElementById('assist-prod-name').value || 'Producto artesanal';
+      document.getElementById('assist-prod-desc').value =
+        `${name} de alta durabilidad y acabado cuidado. Listo para entrega rápida con garantía de satisfacción y empaque seguro.`;
+      document.getElementById('assist-price-suggestion').innerHTML =
+        `💡 <strong>Sugerencia actualizada para "${name}":</strong> Precio recomendado entre <strong>S/ 60.00 y S/ 72.00</strong>.`;
+      showToast('Asistente: Descripción y precio sugerido generados.');
+    }
+
+    function saveEntrepreneurDraft() {
+      showToast('💾 Borrador guardado. Puedes continuar editándolo cuando quieras sin perder datos.');
+    }
+
+    function publishEntrepreneurProduct() {
+      document.getElementById('req-3').checked = true;
+      updateEntrepreneurChecklist();
+      showToast('🚀 ¡Producto publicado con éxito! Tu tienda ya está activa.');
+    }
+
+    /* ======================================================================
+       LÓGICA SEGMENTO 5: ADULTOS MAYORES
+       ====================================================================== */
+    let seniorCurrentStep = 1;
+    let seniorSelectedProduct = 'Tensiómetro Digital de Brazo Automático';
+    let seniorSelectedPrice = 'S/ 120.00';
+    let seniorAddress = 'Jr. Los Tulipanes 345, Depto. 201 — San Borja, Lima';
+    let seniorPayMethod = 'Pago en efectivo al recibir en casa';
+
+    function setSeniorZoom(scale, btn) {
+      document.documentElement.style.setProperty('--senior-scale', scale);
+      document.querySelectorAll('.senior-zoom-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function switchSeniorStage(stage) {
+      ['comprar', 'pedidos', 'ayuda'].forEach(s => {
+        document.getElementById(`senior-stage-${s}`).style.display = (s === stage) ? 'block' : 'none';
+        document.getElementById(`stab-${s}`).classList.toggle('active', s === stage);
+      });
+    }
+
+    function selectSeniorProduct(name, price) {
+      seniorSelectedProduct = name;
+      seniorSelectedPrice = price;
+      document.getElementById('senior-chosen-prod').textContent = name;
+      document.getElementById('senior-chosen-price').textContent = price;
+      document.getElementById('sum-prod').textContent = name;
+      document.getElementById('sum-total').textContent = price;
+
+      document.querySelectorAll('.senior-cat-card').forEach(c => c.classList.remove('selected'));
+      event.currentTarget.classList.add('selected');
+    }
+
+    function editSeniorAddress() {
+      seniorAddress = 'Av. San Luis 1890, Casa 4 — San Borja, Lima';
+      document.getElementById('senior-address-display').textContent = seniorAddress;
+      document.getElementById('sum-addr').textContent = seniorAddress;
+      showToast('Dirección actualizada correctamente.');
+    }
+
+    function setSeniorPayMethod(val) {
+      seniorPayMethod = val;
+      document.getElementById('sum-pay').textContent = val;
+    }
+
+    function goToSeniorStep(step) {
+      seniorCurrentStep = step;
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`senior-step-${i}`).style.display = (i === step) ? 'block' : 'none';
+      }
+      const labels = {
+        1: 'Paso 1 de 4: Elija qué desea comprar hoy',
+        2: 'Paso 2 de 4: Confirme su dirección de entrega',
+        3: 'Paso 3 de 4: Elija su forma de pago',
+        4: 'Paso 4 de 4: Revise el resumen final y confirme'
+      };
+      document.getElementById('senior-progress-label').textContent = labels[step];
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function seniorGoBack() {
+      switchSeniorStage('comprar');
+      if (seniorCurrentStep > 1) {
+        goToSeniorStep(seniorCurrentStep - 1);
+      } else {
+        showToast('Ya se encuentra en el primer paso.');
+      }
+    }
+
+    function seniorGoHome() {
+      switchSeniorStage('comprar');
+      goToSeniorStep(1);
+    }
+
+    function confirmSeniorOrder() {
+      const ordersList = document.getElementById('senior-orders-list');
+      ordersList.innerHTML = `
+        <span class="badge badge-info" style="font-size:0.9em; margin-bottom:0.5rem;">Estado: Pedido confirmado hoy</span>
+        <p style="margin:0.3rem 0;"><strong>${seniorSelectedProduct}</strong> — ${seniorSelectedPrice}</p>
+        <p style="margin:0.3rem 0;">Entrega en: ${seniorAddress} (${seniorPayMethod})</p>
+      ` + ordersList.innerHTML;
+
+      switchSeniorStage('pedidos');
+      showToast('¡Listo! Su pedido fue registrado con éxito.');
+    }
+  </script>
+</body>
+</html>
